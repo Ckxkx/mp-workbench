@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>achen 公众号排版工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">achen <span>公众号排版工作台</span></div>
+  <div class="actions">
+    <button id="btnSample" class="ghost">载入示例</button>
+    <button id="btnClear" class="ghost">清空</button>
+    <button id="btnCopy" class="primary">复制到公众号</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 编辑区 -->
+  <section class="pane editor-pane">
+    <div class="toolbar" id="toolbar">
+      <button data-act="h2" title="小标题">小标题</button>
+      <button data-act="bold" title="加粗">加粗</button>
+      <button data-act="hl" title="强调色">强调</button>
+      <button data-act="quote" title="引用">引用</button>
+      <button data-act="list" title="列表">列表</button>
+      <button data-act="hr" title="分割线">分割线</button>
+      <button data-act="sign" title="带字分割线">签名线</button>
+      <span class="sep"></span>
+      <button data-act="img" title="插入图片">图片</button>
+      <button data-act="video" title="视频占位">视频</button>
+      <button data-act="ref" title="插入参考链接">参考链接</button>
+    </div>
+    <textarea id="src" spellcheck="false" placeholder="在这里写正文……&#10;&#10;## 小标题&#10;**加粗**  ==强调==&#10;![图片说明](图片链接)&#10;@[video](视频说明)&#10;[来源名称](https://链接) 会自动进底部参考链接"></textarea>
+    <div class="statusbar"><span id="count">0 字</span><span id="readtime"></span><span id="saved">已自动保存</span></div>
+  </section>
+
+  <!-- 预览区 -->
+  <section class="pane preview-pane">
+    <div class="phone">
+      <div class="phone-bar">预览 · 公众号效果</div>
+      <div id="preview" class="phone-body"></div>
+    </div>
+  </section>
+
+  <!-- 排版体系 -->
+  <aside class="pane side-pane">
+    <h3>我的排版体系</h3>
+    <div class="preset-row">
+      <select id="presetSel"></select>
+      <button id="btnSavePreset" class="ghost small">存为方案</button>
+      <button id="btnDelPreset" class="ghost small">删除</button>
+    </div>
+
+    <div class="field"><label>正文字号 <b id="v_fontSize"></b></label><input type="range" id="fontSize" min="13" max="19" step="1"></div>
+    <div class="field"><label>行高 <b id="v_lineHeight"></b></label><input type="range" id="lineHeight" min="1.4" max="2.4" step="0.05"></div>
+    <div class="field"><label>字间距 <b id="v_letterSpacing"></b></label><input type="range" id="letterSpacing" min="0" max="3" step="0.25"></div>
+    <div class="field"><label>段落间距 <b id="v_paraGap"></b></label><input type="range" id="paraGap" min="8" max="36" step="2"></div>
+    <div class="field"><label>两侧留白 <b id="v_sidePad"></b></label><input type="range" id="sidePad" min="0" max="24" step="2"></div>
+    <div class="field two">
+      <div><label>正文色</label><input type="color" id="textColor"></div>
+      <div><label>强调色</label><input type="color" id="accent"></div>
+    </div>
+    <div class="field">
+      <label>字体（英文会优先用前面的字体）</label>
+      <select id="fontFamily">
+        <option value="system">系统默认（苹方/雅黑）</option>
+        <option value="optima">Optima 优雅无衬线</option>
+        <option value="georgia">Georgia 衬线</option>
+        <option value="helvetica">Helvetica 现代</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>小标题样式</label>
+      <select id="headStyle">
+        <option value="plain">加粗彩色</option>
+        <option value="bar">左侧竖条</option>
+        <option value="underline">下划线</option>
+        <option value="center">居中带点</option>
+      </select>
+    </div>
+    <div class="field"><label>签名线文字</label><input type="text" id="signText"></div>
+    <div class="field checks">
+      <label><input type="checkbox" id="topSign"> 文章开头自动加签名线</label>
+      <label><input type="checkbox" id="footer"> 结尾加 © THE END</label>
+      <label><input type="checkbox" id="justify"> 两端对齐</label>
+    </div>
+
+    <h3>排版提示</h3>
+    <ul id="tips" class="tips"></ul>
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h4 id="dlgTitle"></h4>
+    <div id="dlgBody"></div>
+    <div class="dlg-actions">
+      <button value="cancel" class="ghost">取消</button>
+      <button value="ok" id="dlgOk" class="primary">插入</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
