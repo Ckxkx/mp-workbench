@@ -1,6 +1,6 @@
 # mp-workbench · achen 的公众号排版工作台
 
-在线使用：https://ckxkx.github.io/mp-workbench/
+在线使用：https://huichen.dev/mp-workbench/
 
 左边写，中间看手机效果，右边调自己的排版体系，点「复制到公众号」，到公众号后台正文里 Ctrl+V 即可，样式全部是内联的，不会乱。
 
